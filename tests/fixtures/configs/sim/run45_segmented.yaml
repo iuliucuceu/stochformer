@@ -1,0 +1,37 @@
+# Test fixture: the run45_segmented sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  n_spline_oms: 6
+  n_spline_tm: 6
+  spline_bounds: {low: -2.303, high: 2.303}
+  cosmo_bounds: {nt_high: 4.0}
+  block_levels: true
+segments: {n_seg: 35, n_block: 5, t_chunk_seconds: 28800.0}
+channels: XYZ
+simulator: {draw_method: segmented_fine_cholesky}
+freq: {f_min: 6.944444444444444e-05, f_max: 0.029, t_obs_seconds: 28800.0, n_cg: 162, cg_scheme: hybrid_fourier}
+orbits: {}
+noise:
+  n_coeffs: 6
+  knot_placement: {warp_p: 1.4}
+glitch:
+  family: muratore_shapelet_general
+  n_max: 4
+  params:
+    mosa_set: [12, 23, 31, 13, 21, 32]
+    prior: {tau_low_beta_multiple: 0.0, tau_high: 28800.0, log_dv_low: -32.0, log_dv_high: -26.0, beta_low: 1.0,
+      beta_high: 1.0e4, beta_log_uniform: true}
+preprocessing: {normalize_by_ref_psd: false, n_bootstrap: 10000, zscore_kind: robust}
+checks:
+  enabled: true
+  thresholds: {partition_exact: true, cbar_bitequal: true, dtype_saturation_max: 0, nan_inf_max: 0, a5_bias_sigma_max: 0.05,
+    reg_floor_over_nulleig: 100, diag_clip_rate_max: 0.0001, diag_clip_rate_min: 1.0e-09, z_abs_max: 24,
+    effective_dof_ratio_max: 1.15, effective_dof_band_excess_max: 0.01}
+  shard_checksum_manifest: true
+  fiducial_simulation_plot: true
+  per_bin_snr_plot: true
+  zscore_convergence: {}
+  theta_marginal_histograms: true
+  whittle_likelihood_at_fiducial: true
+  coarse_grain_dof_plot: true
+test_shards: {}

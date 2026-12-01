@@ -1,0 +1,17 @@
+# Test fixture: the run52_stationary_xyz sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  per_link: analytic
+  cosmo_bounds: {nt_high: 4.0}
+channels: XYZ
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 1.0e6, n_cg: 500, cg_scheme: hybrid_fourier}
+noise: {kind: analytic}
+glitch: {}
+preprocessing:
+  normalize_by_ref_psd: false
+  n_bootstrap: 10000
+  zscore_kind: robust
+  whitening_components: [noise, galaxy]
+  whitening_values:
+    galaxy: {log_A: -42.5, log_fr1: -2.75, log_frk: -2.75}
+  cross_channel_repr: coherence

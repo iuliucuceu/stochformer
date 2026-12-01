@@ -1,0 +1,27 @@
+# Test fixture: the run81 sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  n_spline_oms: 6
+  n_spline_tm: 6
+  spline_bounds: {low: -2.303, high: 2.303}
+  cosmo_bounds: {nt_high: 4.0}
+  block_levels: true
+  per_link: spline_offsets
+  per_link_gauge: sum_zero
+segments: {n_seg: 35, n_block: 5, t_chunk_seconds: 28800.0}
+channels: XYZ
+simulator: {draw_method: segmented_fine_cholesky}
+freq: {f_min: 6.944444444444444e-05, f_max: 0.029, t_obs_seconds: 28800.0, n_cg: 162, cg_scheme: hybrid_fourier}
+noise:
+  n_coeffs: 6
+  knot_placement: {warp_p: 1.4}
+glitch:
+  family: muratore_shapelet_general
+  rate_hz: 2.7777777777777776e-05
+  n_max: 4
+  clean_fraction: 0.2
+  params:
+    mosa_set: [12, 23, 31, 13, 21, 32]
+    prior: {tau_low_beta_multiple: 0.0, tau_high: 28800.0, log_dv_low: -34.0, log_dv_high: -26.0, beta_low: 1.0,
+      beta_high: 1.0e3, beta_log_uniform: true}
+preprocessing: {normalize_by_ref_psd: false, n_bootstrap: 10000, zscore_kind: robust}

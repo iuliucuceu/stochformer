@@ -1,0 +1,18 @@
+# Test fixture: the run29_glitch_explicit sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  spline_bounds: {low: -2.303, high: 2.303}
+  glitch_in_theta: true
+channels: XYZ
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 1e6}
+orbits: {kind: equal_arm}
+glitch:
+  family: muratore_shapelet
+  rate_hz: 1.0e-06
+  n_max: 1
+  in_theta: true
+  params:
+    mosa_set: [12]
+    prior: {tau_low: 0.0, log_dv_low: -32.0, log_dv_high: -24.0, beta_low: 1.0, beta_high: 100000.0, beta_log_uniform: true}
+reference: {likelihood: background_with_glitch}
+preprocessing: {normalize_by_ref_psd: false, n_bootstrap: 10000, zscore_kind: robust}

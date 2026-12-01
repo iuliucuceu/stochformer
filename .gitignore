@@ -1,0 +1,50 @@
+# stochformer: ALLOWLIST. Everything in this folder is private unless re-included below.
+# A new file or folder stays out of git until it is added here on purpose.
+/*
+
+# top level
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CONFIG.md
+!/project_requirements.md
+!/DEPRECATED.md
+!/pyproject.toml
+
+# the package, without the run configs
+!/simreturn/
+/simreturn/configs/
+
+# the tests, without the run-bound ones (test_local_*)
+!/tests/
+/tests/test_local_*.py
+# kept local: files with known failing cases
+/tests/test_run51_prep_fixes.py
+/tests/test_si_prelim_arms.py
+
+# scripts: the three test runners and the three generic tools
+!/scripts/
+/scripts/*
+!/scripts/run_cpu_tests.sh
+!/scripts/run_gpu_tests.sh
+!/scripts/run_backgrounds_tests.sh
+!/scripts/sweep_timing.py
+!/scripts/online_monitor.py
+!/scripts/hold_anneal_preflight.py
+
+# envs: the portable exports of both conda envs
+!/envs/
+/envs/*
+!/envs/README.md
+!/envs/simformer_gw_sgwb.from-history.yml
+!/envs/simformer_gw_sgwb.pip-freeze.txt
+!/envs/backgrounds.from-history.yml
+!/envs/backgrounds.pip-freeze.txt
+
+# build and cache debris, anywhere
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store

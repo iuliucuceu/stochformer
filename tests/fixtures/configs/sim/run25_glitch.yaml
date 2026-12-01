@@ -1,0 +1,15 @@
+# Test fixture: the run25_glitch sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  spline_bounds: {low: -2.303, high: 2.303}
+channels: XYZ
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 1e6}
+orbits: {kind: equal_arm}
+glitch:
+  family: muratore_shapelet
+  rate_hz: 6.93e-07
+  n_max: 1
+  params:
+    mosa_set: [12]
+    prior: {tau_low: 0.0, log_dv_low: -35.0, log_dv_high: -22.0, beta_low: 1.0, beta_high: 100000.0}
+preprocessing: {normalize_by_ref_psd: false, n_bootstrap: 10000, zscore_kind: robust}

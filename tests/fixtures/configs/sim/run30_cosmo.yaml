@@ -1,0 +1,16 @@
+# Test fixture: the run30_cosmo sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  spline_bounds: {low: -2.303, high: 2.303}
+  cosmo_bounds: {nt_high: 4.0}
+channels: XYZ
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 1e6, n_cg: 500}
+orbits: {kind: equal_arm}
+glitch:
+  family: muratore_shapelet
+  rate_hz: 1.0e-06
+  n_max: 1
+  params:
+    mosa_set: [12]
+    prior: {tau_low: 0.0, log_dv_low: -32.0, log_dv_high: -24.0, beta_low: 1.0, beta_high: 100000.0, beta_log_uniform: true}
+preprocessing: {normalize_by_ref_psd: false, n_bootstrap: 10000, zscore_kind: robust}

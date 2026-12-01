@@ -1,0 +1,9 @@
+# Test fixture: the run23 sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  spline_bounds: {low: -2.303, high: 2.303}
+channels: XYZ
+simulator: {draw_method: direct_coarse_wishart}
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 1e6}
+glitch: {p_glitch: 0.0}
+preprocessing: {normalize_by_ref_psd: false, n_bootstrap: 10000}

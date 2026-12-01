@@ -1,0 +1,29 @@
+# Test fixture: the run46_mbhb sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  spline_bounds: {low: -2.303, high: 2.303}
+  cosmo_bounds: {nt_high: 4.0}
+channels: XYZ
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 1.0e6, n_cg: 500, cg_scheme: hybrid_fourier}
+mbhb:
+  family: phentax_imrphenomthm
+  rate_hz: 1.05361e-07
+  n_max: 1
+  sub_chunk_size: 384
+  prior:
+    f_low_hz: 0.0001
+    duration_cap_seconds: 691200.0
+    pre_safety: 1.4
+    post_factor_m: 350.0
+    log10_mc_high: 7.0
+    params:
+      log10_q: {fixed: 0.0}
+      chi1: {fixed: 0.0}
+      chi2: {fixed: 0.0}
+      log10_DL: {low: 3.8, high: 5.3}
+      cos_inc: {fixed: 0.5}
+      phi_ref: {low: 0.0, high: 6.283185307179586}
+      psi: {fixed: 0.4}
+      ra: {fixed: 1.1}
+      sin_dec: {fixed: 0.3}
+preprocessing: {normalize_by_ref_psd: false, n_bootstrap: 10000, zscore_kind: robust}

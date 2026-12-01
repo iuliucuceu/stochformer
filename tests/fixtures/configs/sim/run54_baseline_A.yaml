@@ -1,0 +1,19 @@
+# Test fixture: the run54_baseline_A sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+schema:
+  cosmo_bounds: {nt_high: 4.0}
+channels: AET
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 1.0e6, n_cg: 500, cg_scheme: hybrid_fourier}
+noise: {kind: analytic}
+preprocessing:
+  normalize_by_ref_psd: false
+  n_bootstrap: 10000
+  zscore_kind: robust
+  whitening_components: [noise, galaxy]
+  whitening_values:
+    galaxy: {log_A: -42.5, log_fr1: -2.75, log_frk: -2.75}
+    noise: {a_oms: 15.0, a_tm: 3.0}
+  cross_channel_repr: coherence
+reference:
+  blocks:
+  - [0]

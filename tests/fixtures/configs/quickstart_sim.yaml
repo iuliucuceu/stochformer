@@ -1,0 +1,49 @@
+# Quickstart: a small offline dataset that simulates on a CPU in minutes.
+# Instrument noise (two analytic amplitudes), the Cornish-Robson galactic
+# foreground and a power-law SGWB (7 parameters); AET spectral matrix over
+# 11.6 days. Run in the backgrounds env from the repo root:
+#   python -m simreturn.cli.simulate --config tests/fixtures/configs/quickstart_sim.yaml
+# Every key: CONFIG.md.
+run_id: quickstart
+data_root: runs/quickstart
+n_samples: 4096
+shard_size: 512
+split: train
+seed: 0
+channels: AET
+tdi_gen: "2.0"
+simulator:
+  draw_method: fine_cholesky_coarse_grain
+schema:
+  galactic_bounds: {low_A: -44.0, high_A: -41.0, low_fr1: -3.5, high_fr1: -2.0, low_frk: -3.5, high_frk: -2.0}
+  analytic_noise_bounds:
+    oms: {low: 0.0, high: 25.0}
+    tm: {low: 0.0, high: 6.0}
+  cosmo: true
+  cosmo_bounds: {log10_omega_low: -13.0, log10_omega_high: -8.0, nt_low: -4.0, nt_high: 4.0}
+freq:
+  f_min: 3.0e-5
+  f_max: 2.9e-2
+  t_obs_seconds: 1.0e6
+  n_cg: 200
+  cg_scheme: hybrid_fourier
+noise:
+  kind: analytic
+orbits:
+  kind: keplerian
+preprocessing:
+  normalize_params: true
+  normalize_by_ref_psd: false
+  z_score_data: true
+  n_bootstrap: 2048
+  zscore_kind: robust
+  whitening_components: [noise, galaxy]
+  whitening_values:
+    galaxy: {log_A: -42.5, log_fr1: -2.75, log_frk: -2.75}
+    noise: {a_oms: 15.0, a_tm: 3.0}
+  cross_channel_repr: coherence
+test_shards:
+  enabled: true
+  n_samples: 64
+  n_hardcoded: 1
+  n_prior_draws: 0

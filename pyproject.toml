@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=77"]   # SPDX `license` (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stochformer"
+version = "0.1.0"
+description = "Simulation-based inference for LISA's stochastic components with a simformer trained by diffusion or flow matching"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Iuliu Cuceu" }]
+
+# Core dependencies: installed in every env slice. Kept deliberately small:
+# numpy + stdlib only, so that simreturn.core and simreturn.data are importable
+# from both the backgrounds env (Python ≥3.12, NumPy ≥2.3) and the simformer env
+# (Python 3.10, NumPy 1.26).
+dependencies = [
+    "numpy",
+    "pyyaml",
+]
+
+[project.urls]
+Repository = "https://github.com/iuliucuceu/stochformer"
+
+[project.optional-dependencies]
+# Physics simulation side: belongs in the backgrounds conda env.
+# `backgrounds` comes from its fork (envs/README.md); pinning versions here
+# would fight with the env.
+sim = [
+    "jax",
+    "h5py",
+]
+
+# Inference side: belongs in the frozen simformer_gw_sgwb env. `probjax`
+# and `scoresbibm` come from the simformer fork (envs/README.md).
+infer = [
+    "jax",
+    "dm-haiku",
+    "optax",
+    "matplotlib",
+]
+
+# Reference-posterior sampling: lives alongside [sim] in backgrounds env.
+ref = [
+    "dynesty",
+    "eryn",
+    "matplotlib",
+]
+
+# NPE / bridge side: runnable from either env (pickle in, pickle out).
+# Torch is needed in the backgrounds env (where an NPE would train);
+# kept minimal here so this extra does not pull torch into the simformer env
+# unless explicitly requested.
+npe = [
+    "torch",
+]
+
+# Env-neutral plotting.
+viz = [
+    "matplotlib",
+    "scipy",
+]
+
+# Developer convenience: all light-weight deps for tests and linting.
+dev = [
+    "pytest",
+    "pytest-cov",
+]
+
+[tool.setuptools.packages.find]
+include = ["simreturn*"]
+exclude = ["tests*", "cluster*"]
+
+[tool.pytest.ini_options]
+# Test cost/env split. The default CPU sweep is
+# `pytest -m "not gpu and not backgrounds"` in the simformer_gw_sgwb env;
+# see scripts/run_cpu_tests.sh / run_gpu_tests.sh / run_backgrounds_tests.sh.
+markers = [
+    "gpu: heavy / memory-hungry test (full-size nets, multi-train, PDF rendering) that OOMs or takes minutes on a shared CPU box; run on a GPU node (more RAM + the GPU), NOT in the frequent CPU sweep.",
+    "backgrounds: requires the `backgrounds` conda env (physics models / eryn / dynesty); NOT importable in the frozen simformer_gw_sgwb env; run with scripts/run_backgrounds_tests.sh.",
+]

@@ -1,0 +1,38 @@
+# Quickstart: train a small simformer on the quickstart dataset, on a CPU.
+# Run in the simformer env from the repo root, after quickstart_sim.yaml:
+#   python -m simreturn.cli.train --config tests/fixtures/configs/quickstart_train.yaml
+# Every key: CONFIG.md.
+data_root: runs/quickstart
+save_dir: runs/quickstart/checkpoints
+training:
+  objective: dsm
+  num_steps: 1000
+  batch_size: 256
+  learning_rate: 1.0e-3   # a small net on a short budget; production runs use 1e-4
+  min_learning_rate: 1.0e-5
+  warmup_steps: 200
+  lr_schedule_kind: cosine
+  grad_clip_kind: adaptive
+  clip_max_norm: 10.0
+  seed: 0
+  embedder_cls_name: FreqSeriesEmbedder
+  embedder_kwargs:
+    in_channels: 1          # the A channel of the AET matrix
+    n_tokens: 1
+    use_invariants: false   # needs the 3-channel matrix
+    channels: [16, 32, 64]
+    trunk: unet
+    n_freq_subbands: 10
+    pool_stats: [mean, logsumexp]
+  token_dim: 64
+  time_embedding_dim: 64
+  num_heads: 4
+  num_layers: 2
+  sde_name: vesde
+  sigma_min: 1.0e-4
+  sigma_max: 10.0
+  validation:
+    validation_fraction: 0.1
+    validation_every: 200
+  log_every: 100
+  checkpoint_every: 500

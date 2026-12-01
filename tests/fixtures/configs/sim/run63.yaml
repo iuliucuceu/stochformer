@@ -1,0 +1,38 @@
+# Test fixture: the run63 sim config reduced to the keys that change what the code
+# builds from it, plus the keys the tests touch (tests/fixtures/README.md).
+channels: XYZ
+schema:
+  n_spline_oms: 6
+  n_spline_tm: 6
+  spline_bounds: {low: -2.303, high: 2.303}
+  cosmo_bounds: {nt_high: 4.0}
+  per_link: spline_offsets
+  per_link_gauge: sum_zero
+  per_link_tm_grouping: arm
+freq: {f_min: 3.0e-05, f_max: 0.029, t_obs_seconds: 86400.0, n_cg: 512, cg_scheme: hybrid_fourier}
+noise:
+  n_coeffs: 6
+  knot_placement:
+    oms: {warp_p: 0.2}
+    tm: {warp_p: 0.9}
+glitch:
+  family: muratore_shapelet_general
+  rate_hz: 8.0225e-06
+  n_max: 1
+  params:
+    mosa_set: [12]
+    count_mode: poisson
+    prior: {tau_low_beta_multiple: 0.0, tau_high: 86400.0, log_dv_low: -34.0, log_dv_high: -26.0, beta_low: 1.0,
+      beta_high: 1000.0, beta_log_uniform: true}
+mbhb: {sub_chunk_size: 512}
+preprocessing:
+  normalize_by_ref_psd: false
+  n_bootstrap: 10000
+  zscore_kind: robust
+  cross_channel_repr: coherence
+  whitening_components: [noise, galaxy]
+  whitening_values:
+    galaxy: {log_A: -42.5, log_fr1: -2.75, log_frk: -2.75}
+reference:
+  blocks:
+  - [0, 1, 2]
